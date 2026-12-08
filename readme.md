@@ -177,7 +177,7 @@ Press Enter to open https://github.com/login/device in your browser... < 엔터
 브라우저 가동  -> A218-9B14 복사해서 입력 -> 엔터(동의) -> 이메일 인증코드 -> 이메일 복사 -> 입력
 
 # 최종조회
-gh api repos/저장소명/devops_tf_k8s_ci --jq "{owner_id: .owner.id, repository_id: .id, created_at: .created_at}"
+gh api repos/본인깃이름/devops_tf_k8s_ci --jq "{owner_id: .owner.id, repository_id: .id, created_at: .created_at}"
 ```
 
 
