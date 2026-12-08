@@ -161,11 +161,20 @@ L infra
 - git 관련 id 조회
 ```
 # 설치
-# 윈도우        
+## 윈도우        
    winget install --id GitHub.cli
-# 맥        
+## 맥        
    brew install gh
-
+# 로그인
+gh auth login
+---
+GitHub.com
+Login with a web browser
+HTTPS
+Authenticate Git with your GitHub credentials? (Y/n) y
+One-time code (A218-9B14) copied to clipboard
+Press Enter to open https://github.com/login/device in your browser... < 엔터
+브라우저 가동  -> A218-9B14 복사해서 입력 -> 엔터(동의) -> 이메일 인증코드 -> 이메일 복사 -> 입력
 ```
 
 # 인프라 구성 실행
