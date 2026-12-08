@@ -2,7 +2,7 @@
 # EKS 정보
 # ───────────────────────────
 output "aws_region" {
-  value = var.aws_region 
+  value = var.aws_region
 }
 output "cluster_name" {
   value = aws_eks_cluster.main.name
