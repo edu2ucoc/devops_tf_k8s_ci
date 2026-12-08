@@ -61,7 +61,6 @@
 |   |   01_versions.tf
 |   |   02_variables.tf
 |   |   03_locals.tf
-|   |   03_locals.zip
 |   |   04_providers.tf
 |   |   05_vpc.tf
 |   |   06_iam.tf
