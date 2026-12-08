@@ -135,3 +135,33 @@
       - 정리 (인증)
          - 로컬 PC(개발 PC) : IAM Access key 사용
          - Github action   : OIDC 사용
+- workflow
+```
+   Github Actions
+      |
+      |   <- OIDC Token 발급
+      |
+   Github OIDC Provider
+      |
+      |  <- sts:AssumeRoleWithWebIdentity
+      |
+   Github Actions CI IAM Role
+      |
+      |  <- ECR Push 권한 획득 (접근 성공)
+      |
+   WEB ECR/WAS ECR Push
+```
+
+- 인프라 구성 추가 (OIDC)
+```
+L infra
+   L github-actions-oidc.tf
+```
+
+# 인프라 구성 실행
+```
+terraform -chdir=./infra init
+terraform -chdir=./infra fmt
+terraform -chdir=./infra validate
+terraform -chdir=./infra plan
+```
