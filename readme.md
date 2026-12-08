@@ -158,6 +158,16 @@ L infra
    L github-actions-oidc.tf
 ```
 
+- git 관련 id 조회
+```
+# 설치
+# 윈도우        
+   winget install --id GitHub.cli
+# 맥        
+   brew install gh
+
+```
+
 # 인프라 구성 실행
 ```
 terraform -chdir=./infra init
