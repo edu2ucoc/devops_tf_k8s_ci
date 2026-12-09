@@ -50,25 +50,30 @@ resource "aws_iam_openid_connect_provider" "github_actions" {
     Name = "${local.cluster_name}-github-actions-oidc"
   }
 }
+# Role 구성을 위한 권한, 추가사항들을 조회
 data "aws_iam_policy_document" "github_actions_ci_assume" {
+  # 가용할때 세팅
   count = var.enable_github_actions_ci ? 1 : 0
 
   statement {
+    # 정책 구분 이름
     sid     = "GitHubActionsAssumeRole"
+    # 허가
     effect  = "Allow"
+    # IAM Role의 임시 자격 증명 발급 서비스명
     actions = ["sts:AssumeRoleWithWebIdentity"]
-
+    # 발급 기관은 AWS가 아니라 외부 기관이다->신뢰
     principals {
       type        = "Federated"
       identifiers = [local.github_actions_oidc_provider_arn]
     }
-
+    # 조건 : 다른 서비스용 토큰 발급 거부
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:aud"
       values   = ["sts.amazonaws.com"]
     }
-
+    # 조건 : 다른 저장소, 다른 브런치에게는 role 이용 x
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
@@ -79,5 +84,52 @@ data "aws_iam_policy_document" "github_actions_ci_assume" {
 
 
 # ───────────────────────────
-# 
+# Role 구성 (토큰 발생, ecr 접속, ecr 푸시, .. 추가 기능 존재함)
 # ───────────────────────────
+resource "aws_iam_role" "github_actions_ci" {
+  # 매번 생성=> 변수값으로 컨트롤
+  count = var.enable_github_actions_ci ? 1 : 0
+  # 고유한 이름 
+  name  = "${local.cluster_name}-github-actions-ci-role" 
+  # 정책 연결(외부 기관 임시 인증 발급, 특정 저장소/브런치에 github_action 업무만 가능)
+  assume_role_policy = data.aws_iam_policy_document.github_actions_ci_assume[0].json
+  # 발급한 토큰의 유효시간
+  max_session_duration = 3600 # 1시간(설정)
+  depends_on = [ aws_iam_openid_connect_provider.github_actions ]
+}
+
+data "aws_iam_policy_document" "github_actions_ci" {
+  count = var.enable_github_actions_ci ? 1 : 0
+
+  statement {
+    sid       = "ECRLogin"
+    effect    = "Allow"
+    actions   = ["ecr:GetAuthorizationToken"]
+    resources = ["*"]
+  }
+
+  statement {
+    sid    = "PushApplicationImages"
+    effect = "Allow"
+
+    actions = [
+      "ecr:BatchCheckLayerAvailability",
+      "ecr:BatchGetImage",
+      "ecr:CompleteLayerUpload",
+      "ecr:DescribeImages",
+      "ecr:GetDownloadUrlForLayer",
+      "ecr:InitiateLayerUpload",
+      "ecr:PutImage",
+      "ecr:UploadLayerPart"
+    ]
+
+    resources = [
+      aws_ecr_repository.web.arn,
+      aws_ecr_repository.was.arn
+    ]
+  }
+}
+
+resource "aws_iam_role_policy" "github_actions_ci" {
+  
+}
