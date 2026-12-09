@@ -229,7 +229,7 @@ chmod +x ./project.sh
    - 무중단 업데이트 성립
 
 
-# OIDC 관련 공급자 반복 발급시
+# OIDC 관련 공급자 반복 발급시 (트레블슈팅)
 ```
 │ Error: creating IAM OIDC Provider: operation error IAM: CreateOpenIDConnectProvider, https response error StatusCode: 409, RequestID: 473a905e-5d37-48c0-86b1-d82a2b0f5e0c, EntityAlreadyExists: An OIDC provider with the URL https://token.actions.githubusercontent.com already exists. Review the existing providers and resolve the duplicate before trying again.
 │ 
