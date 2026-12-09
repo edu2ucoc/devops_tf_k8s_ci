@@ -189,7 +189,7 @@ terraform -chdir=./infra validate
 terraform -chdir=./infra plan
 ```
 
-# 스크립트
+# 스크립트 (bat파일은 CRLF 형식 필수 체크)
 - 기본 인프라구성, 최초 ecr 푸시등 행위 초기 작업, 1회성 (인프라가 변경되면 다시 진행)
 ```
 # project.bat deploy -> deploy-all.bat 
@@ -197,7 +197,7 @@ terraform -chdir=./infra plan
 # -> 02-image-build-push.bat  (도커 이미지 생성 -> ecr 푸시)
 # -> 03-secret-sync.bat       (비번, 보안, 시크랏 관리자 세팅)
 # -> 04-k8s-deploy.bat        (쿠버네티스 구성 -> CD 저장소에 위치)
-./project.bat deploy
+project.bat deploy
 
 # project.sh deploy -> deploy-all.sh 
 # -> 01-infra-apply.sh -> 02-image-build-push.sh -> 03-secret-sync.sh -> 04-k8s-deploy.sh
@@ -227,3 +227,15 @@ chmod +x ./project.sh
 
 - 사용자 > 새로고침 > 업데이트 사항 확인할수 있다
    - 무중단 업데이트 성립
+
+
+# OIDC 관련 공급자 반복 발급시
+```
+│ Error: creating IAM OIDC Provider: operation error IAM: CreateOpenIDConnectProvider, https response error StatusCode: 409, RequestID: 473a905e-5d37-48c0-86b1-d82a2b0f5e0c, EntityAlreadyExists: An OIDC provider with the URL https://token.actions.githubusercontent.com already exists. Review the existing providers and resolve the duplicate before trying again.
+│ 
+│   with aws_iam_openid_connect_provider.github_actions[0],
+│   on github-actions-oidc.tf line 42, in resource "aws_iam_openid_connect_provider" "github_actions":
+│   42: resource "aws_iam_openid_connect_provider" "github_actions" {
+
+오류 발생 => false로 변경후 다시 시도
+```
