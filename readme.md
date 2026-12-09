@@ -189,6 +189,19 @@ terraform -chdir=./infra validate
 terraform -chdir=./infra plan
 ```
 
+# 스크립트
+- 기본 인프라구성, 최초 ecr 푸시등 행위 초기 작업
+```
+# project.bat deploy -> deploy-all.bat 
+# -> 01-infra-apply.bat -> 02-image-build-push.bat -> 03-secret-sync.bat -> 04-k8s-deploy.bat
+./project.bat deploy
+
+# project.sh deploy -> deploy-all.sh 
+# -> 01-infra-apply.sh -> 02-image-build-push.sh -> 03-secret-sync.sh -> 04-k8s-deploy.sh
+chmod +x ./project.sh
+./project.sh deploy
+```
+
 # ci/CD 동작 FLOW
 - ci
    - devops_tf_k8s_ci의 apps의 web/was 수정/추가개발 진행
