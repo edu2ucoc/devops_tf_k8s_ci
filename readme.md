@@ -190,10 +190,13 @@ terraform -chdir=./infra plan
 ```
 
 # 스크립트
-- 기본 인프라구성, 최초 ecr 푸시등 행위 초기 작업
+- 기본 인프라구성, 최초 ecr 푸시등 행위 초기 작업, 1회성 (인프라가 변경되면 다시 진행)
 ```
 # project.bat deploy -> deploy-all.bat 
-# -> 01-infra-apply.bat -> 02-image-build-push.bat -> 03-secret-sync.bat -> 04-k8s-deploy.bat
+# -> 01-infra-apply.bat       (인프라 구성)
+# -> 02-image-build-push.bat  (도커 이미지 생성 -> ecr 푸시)
+# -> 03-secret-sync.bat       (비번, 보안, 시크랏 관리자 세팅)
+# -> 04-k8s-deploy.bat        (쿠버네티스 구성 -> CD 저장소에 위치)
 ./project.bat deploy
 
 # project.sh deploy -> deploy-all.sh 
