@@ -98,14 +98,14 @@ variable "github_ci_repository_id" {
   type        = string
 }
 variable "github_owner" {
-  description = ""
+  description = "깃 소유주"
   type        = string
 }
 variable "github_ci_repository" {
-  description = ""
+  description = "저장소명"
   type        = string
 }
 variable "github_ci_branch" {
-  description = ""
+  description = "대상 브런치"
   type        = string
 }
