@@ -35,3 +35,21 @@ output "github_actions_ci_subject" {
   # "aws"
   value = local.github_actions_ci_subject
 }
+
+# ───────────────────────────
+# OIDC Provider 생성 -> ... -> IAM Role 연결 -> Github Actions에 대한 권한 부여
+# ───────────────────────────
+resource "aws_iam_openid_connect_provider" "github_actions" {
+  # 세팅값에 의해서 설정여부 동적 구성하게 -> 1회 발급후는 비발급되게 처리
+  count = var.enable_github_actions_ci && var.create_github_oidc_provider ? 1 : 0
+  url   = "https://token.actions.githubusercontent.com" # 발급처 주소
+  client_id_list = ["sts.amazonaws.com"]
+  tags = {
+    Name = "${local.cluster_name}-github-actions-oidc"
+  }
+}
+
+
+# ───────────────────────────
+# 
+# ───────────────────────────
