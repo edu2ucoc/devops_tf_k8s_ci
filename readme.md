@@ -239,3 +239,12 @@ chmod +x ./project.sh
 
 오류 발생 => false로 변경후 다시 시도
 ```
+
+# 최종 연동 절차
+1. 인프라 구성, 이미지 배포. rds 비번 처리, 쿠버네티스 구성
+   ```
+      # devops_tf_k8s_ci에서 아래 명령어 진행
+      project.bat deploy
+   ```
+2. devops_tf_k8s_c1에서 gitaction 조정 (.github/workflows/ci.yml)
+3. devops_tf_k8s_cd에서 gitaction 구성 (.github/workflows/validate.yml)
