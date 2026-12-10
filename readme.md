@@ -321,3 +321,28 @@ chmod +x ./project.sh
    ```
       newTag: d51242064cec
    ```
+
+6. 중간 점검
+   - pod 확인
+   ```
+      # 특정 네임스페이스 안에 존재하는 파드 조회
+      kubectl get pods -n ai-cp2-15
+      ---
+      NAME                   READY   STATUS    RESTARTS   AGE
+      was-544dfdcd6-c9vrk    1/1     Running   0          5h26m
+      web-5b65d55664-pqmzk   1/1     Running   0          5h26m
+   ```
+   - Ingress, ALB 주소 획득
+   ```
+      kubectl get ingress -n ai-cp2-15
+      ---
+      NAME         CLASS   HOSTS   ADDRESS         PORTS   AGE
+      public-alb   alb     *       k8s-aicp215-publical-920951631b-200278290.ap-northeast-2.elb.amazonaws.com   80      5h31m
+   ```
+   - 접속
+   ```
+      http://k8s-aicp215-publical-920951631b-200278290.ap-northeast-2.elb.amazonaws.com
+      ---
+      ECR 이미지는 현재 => Mode v7
+      현재 접속한 페이지 화면 => Mode v1 => 최신 이미지가 pod로 교체 되지 않았다!! => Argo Cd 설치 => 배포 완성 (GitOps)
+   ```
