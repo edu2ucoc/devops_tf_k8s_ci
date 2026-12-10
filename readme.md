@@ -286,5 +286,25 @@ chmod +x ./project.sh
 
 
    - secrets.CD_REPOSITORY_TOKEN
+      - 토큰 발급 
+         ```
+            GitHub 프로필
+               └── Settings
+                     └── Developer settings
+                        └── Personal access tokens
+                              └── Fine-grained tokens
+                                    └── Generate new token
+         ```
+         - 제목, 설명, repo 지정, 만료시간
+         - 퍼미션 : contents (read and write), metadata (read-only)
+      - https://github.com/edu2ucoc/devops_tf_k8s_ci/settings/variables/actions      
+      - Secrets > `New repo...`
+      - 입력
+            ```
+            CD_REPOSITORY_TOKEN
+            ---
+            git.....
+            ```
+      - `add secret` 클릭
 
 4. devops_tf_k8s_cd에서 gitaction 구성 (.github/workflows/validate.yml)
