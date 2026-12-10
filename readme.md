@@ -275,7 +275,15 @@ chmod +x ./project.sh
 3. ci.yml에 등장하는 CD쪽 엑세스 관련 정보 세팅
    - vars.CD_REPOSITORY
       - https://github.com/edu2ucoc/devops_tf_k8s_ci/settings/variables/actions
-      
+         - variables > `New Re..` 클릭
+         - 입력
+            ```
+            CD_REPOSITORY
+            ---
+            edu2ucoc/devops_tf_k8s_cd
+            ```
+         - `add variable`
+
 
    - secrets.CD_REPOSITORY_TOKEN
 
