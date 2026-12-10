@@ -272,4 +272,11 @@ chmod +x ./project.sh
 
       ./setup-ci.sh edu2ucoc/devops_tf_k8s_ci --auto-approve
       ```
+3. ci.yml에 등장하는 CD쪽 엑세스 관련 정보 세팅
+   - vars.CD_REPOSITORY
+      - https://github.com/edu2ucoc/devops_tf_k8s_ci/settings/variables/actions
+      
+
+   - secrets.CD_REPOSITORY_TOKEN
+
 4. devops_tf_k8s_cd에서 gitaction 구성 (.github/workflows/validate.yml)
