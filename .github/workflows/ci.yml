@@ -80,9 +80,11 @@ jobs:
         app: [web, was]
 
     steps:
+      # ci 소스코드 다운로드
       - name: Checkout tf-k8s-ci
         uses: actions/checkout@v7
-
+      
+      # github 저장소 변수 검증
       - name: Check required GitHub variables
         env:
           AWS_REGION: ${{ vars.AWS_REGION }}
@@ -97,18 +99,21 @@ jobs:
               exit 1
             fi
           done
-
+      
+      # OIDC AWS 인증 진행
       - name: Configure temporary AWS credentials with OIDC
         uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           role-session-name: tf-k8s-ci-${{ github.run_id }}-${{ matrix.app }}
           aws-region: ${{ vars.AWS_REGION }}
-
+      
+      # ECR 로그인
       - name: Login to Amazon ECR
         id: ecr-login
         uses: aws-actions/amazon-ecr-login@v2
-
+     
+      # 이미지 이름, 태그등 메타 정보 세팅
       - name: Set image metadata
         id: image
         env:
@@ -136,10 +141,12 @@ jobs:
           echo "uri=${IMAGE_URI}" >> "$GITHUB_OUTPUT"
           echo "sha_image=${IMAGE_URI}:${IMAGE_TAG}" >> "$GITHUB_OUTPUT"
           echo "latest_image=${IMAGE_URI}:dev-latest" >> "$GITHUB_OUTPUT"
-
+      
+      # 이미지 빌드 환경 구성
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
-
+     
+      # 이미지 빌드 앤 푸시
       - name: Build and push image
         uses: docker/build-push-action@v7
         with:
@@ -157,7 +164,8 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ matrix.app }}
           provenance: mode=max
           sbom: true
-
+    
+      # ECR 업로드된 이미지 검증
       - name: Verify image in ECR
         env:
           APP_NAME: ${{ matrix.app }}
@@ -178,7 +186,8 @@ jobs:
             --image-ids imageTag="$IMAGE_TAG" \
             --region "${{ vars.AWS_REGION }}" \
             --query 'imageDetails[0].{Digest:imageDigest,PushedAt:imagePushedAt,Tags:imageTags}'
-
+     
+      # 본 작업 전체 요약
       - name: Write job summary
         run: |
           {
