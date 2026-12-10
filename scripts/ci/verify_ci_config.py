@@ -69,8 +69,8 @@ def main() -> int:
     required_files = [
         ".github/workflows/ci.yml",
         ".github/dependabot.yml",
-        "infra/github-actions-ci.tf",
-        "infra/ecr.tf",
+        "infra/github-actions-oidc.tf",
+        "infra/10_ecr.tf",
         "apps/web/Dockerfile",
         "apps/was/Dockerfile",
         "setup-ci.sh",
