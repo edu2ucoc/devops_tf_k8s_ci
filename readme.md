@@ -315,7 +315,7 @@ chmod +x ./project.sh
       # ci에서는 
       git rev-parse --short=12 HEAD
       ---
-      d51242064cec70fae1ae7b04edc3fbc919f83698
+      d51242064cec
    ```
    - cd쪽에 /k8s/overlays/dev/kustomization.yaml
    ```
