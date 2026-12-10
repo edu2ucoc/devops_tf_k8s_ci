@@ -346,3 +346,58 @@ chmod +x ./project.sh
       ECR 이미지는 현재 => Mode v7
       현재 접속한 페이지 화면 => Mode v1 => 최신 이미지가 pod로 교체 되지 않았다!! => Argo Cd 설치 => 배포 완성 (GitOps)
    ```
+
+7. devops_tf_k8s_cd에서 ArgoCD 설치
+   - 설치 -> 클러스터에 ns 생성하고 -> argo cd 관련 pod 생성 배포
+   ```
+     #cmd
+     scripts\bootstrap-cd.bat edu2ucoc/devops_tf_k8s_cd
+     #맥
+     ./scripts/bootstrap-cd.sh edu2ucoc/devops_tf_k8s_cd
+   ```
+   - pod 확인
+   ```
+      kubectl get pods -n argocd
+      ---
+      NAME                                               READY   STATUS    RESTARTS   AGE
+      argocd-application-controller-0                    1/1     Running   0          6m43s
+      argocd-applicationset-controller-8d6865b7f-nrjr9   1/1     Running   0          6m44s
+      argocd-dex-server-74bbf47cf6-gd9pm                 1/1     Running   0          6m44s
+      argocd-notifications-controller-84798f79-r87js     1/1     Running   0          6m44s
+      argocd-redis-79db4b8976-2k7g8                      1/1     Running   0          6m44s
+      argocd-repo-server-5fcf7766cd-tkjkx                1/1     Running   0          6m44s
+      argocd-server-978b68fb7-p5pfh                      1/1     Running   0          6m43s
+   ```
+   - argocd 대시보드 구동 > devops_tf_k8s_cd에 접근할수 있는 저장소 owner의 토큰 등록
+      - 대시보드 구동
+      ```
+         # 윈
+         scripts\open-argocd.bat
+         # 맥
+         ./scripts/open-argocd.sh
+      ```
+         - 서비스 가동 > 브라우저 자동 접속 > http라서 차단 > 고급 > localhost 접속(맨하단) 클릭
+         - 로그인
+            ```
+               Argo CD URL      : https://localhost:8080
+               Argo CD Username : admin
+               Argo CD Password : QX5mmN0eXk2Haaal
+            ```
+         - 토큰 등록
+            - 메뉴 이동
+               ```
+                     Settings
+                     └── Repositories
+                        └── CONNECT REPO
+               ```
+            - Via Http/Https 선택
+               - 입력 > connect
+               ```                  
+                  Name    pat
+                  Type        git
+                  Project     ai-cp2-15
+                  Repository URL https://github.com/edu2ucoc/devops_tf_k8s_cd.git
+                  Username    edu2ucoc
+                  Password    새로 발급받은 github_pat_... 전체 문자열
+               ```
+   - ci의 index.html 수정 푸시 > 잠시후 사이트 새로고침
