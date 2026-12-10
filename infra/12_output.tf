@@ -43,9 +43,6 @@ output "rds_master_secret_arn" {
 }
 
 
-output "kubeconfig_command" {
-  value = "aws eks update-kubeconfig --region ${var.aws_region} --name ${aws_eks_cluster.main.name}"
-}
 
 output "web_ecr_repository_name" {
   description = "GitHub Actions 변수에 등록할 WEB ECR Repository 이름"
@@ -60,14 +57,4 @@ output "was_ecr_repository_name" {
 output "github_actions_ci_role_arn" {
   description = "GitHub Actions의 AWS_ROLE_ARN 변수에 등록할 IAM Role ARN"
   value       = try(aws_iam_role.github_actions_ci[0].arn, null)
-}
-
-output "github_actions_oidc_provider_arn" {
-  description = "GitHub Actions IAM Role이 신뢰하는 OIDC Provider ARN"
-  value       = var.enable_github_actions_ci ? local.github_actions_oidc_provider_arn : null
-}
-
-output "github_actions_ci_subject" {
-  description = "GitHub Actions IAM Role 신뢰 정책에서 허용하는 Repository와 Branch subject"
-  value       = var.enable_github_actions_ci ? local.github_actions_ci_subject : null
 }
