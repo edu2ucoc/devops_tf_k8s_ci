@@ -153,9 +153,12 @@ jobs:
           context: ./apps/${{ matrix.app }}
           file: ./apps/${{ matrix.app }}/Dockerfile
           push: true
+          # sha_image : 배포 버전 식별
+          # latest_image : 최신 개발 이미지 조회
           tags: |
             ${{ steps.image.outputs.sha_image }}
             ${{ steps.image.outputs.latest_image }}
+          # 버전 : github.sha(commit) 사용 -> 실행될때마다 값이 달라짐 -> argo cd가 체크할때 체크포인트
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
